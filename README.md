@@ -1,2 +1,27 @@
-# nicohdpacks
-HD Texture packs
+# Nico HD Packs
+
+The art of the Nico native ports, kept apart from the games' code: HD
+textures, HUD and text pictures, backdrops, menu pictures, music and sounds.
+Each game has its own folder, laid out as the game's own folder is, and the
+game downloads it when it is built.
+
+| Folder | Game | Where it lands |
+| --- | --- | --- |
+| `lostworld/` | [The Lost World](https://github.com/snicolast/LostWorldNative) | the game's folder (`textures/`, `res/menu/`, `res/sound/`, `res/preview/`) |
+
+## How a game gets its pack
+
+The game fixes one commit of this repository in its `third_party/deps.txt`
+(and in its `hub.toml`, for NicoLauncher), with the SHA256 of that commit's
+archive. Its build downloads the archive, as it does NicoEngine, and copies
+its own folder into the game's folder. A new version of a pack reaches the
+players when the game is moved to a newer commit of this repository.
+
+## Rules
+
+- **Nothing taken from a ROM.** No extracted textures, models, music, sounds
+  or anything made from them. Every file here is made for the ports.
+- Files of others keep their own licenses and credits, next to them (for
+  example `lostworld/res/sound/CREDITS.md`).
+- The names of the games and their characters belong to their owners. This is
+  an unofficial, non-commercial fan project, not affiliated with them.
