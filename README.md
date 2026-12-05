@@ -9,6 +9,7 @@ game downloads it when it is built.
 | --- | --- | --- |
 | `nicotlw/` | Nico TLW | the game's folder (`textures/`, `res/menu/`, `res/sound/`, `res/preview/`) |
 | `nicoswt/` | Nico SWT | the game's folder (`res/menu/`, `res/pad/`) |
+| `nicosr2/` | Nico SR2 | the game's folder (`textures/`, `res/menu/`, `res/forest/`, `res/pad/`, `res/wheel/`) |
 
 ## How a game gets its pack
 
