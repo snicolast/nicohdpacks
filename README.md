@@ -7,7 +7,7 @@ game downloads it when it is built.
 
 | Folder | Game | Where it lands |
 | --- | --- | --- |
-| `lostworld/` | [The Lost World](https://github.com/snicolast/LostWorldNative) | the game's folder (`textures/`, `res/menu/`, `res/sound/`, `res/preview/`) |
+| `nicotlw/` | [Nico TLW](https://github.com/snicolast/LostWorldNative) | the game's folder (`textures/`, `res/menu/`, `res/sound/`, `res/preview/`) |
 
 ## How a game gets its pack
 
@@ -22,6 +22,6 @@ players when the game is moved to a newer commit of this repository.
 - **Nothing taken from a ROM.** No extracted textures, models, music, sounds
   or anything made from them. Every file here is made for the ports.
 - Files of others keep their own licenses and credits, next to them (for
-  example `lostworld/res/sound/CREDITS.md`).
+  example `nicotlw/res/sound/CREDITS.md`).
 - The names of the games and their characters belong to their owners. This is
   an unofficial, non-commercial fan project, not affiliated with them.
