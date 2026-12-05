@@ -12,11 +12,14 @@ game downloads it when it is built.
 
 ## How a game gets its pack
 
-The game fixes one commit of this repository in its `third_party/deps.txt`
-(and in its `hub.toml`, for NicoLauncher), with the SHA256 of that commit's
-archive. Its build downloads the archive, as it does NicoEngine, and copies
-its own folder into the game's folder. A new version of a pack reaches the
-players when the game is moved to a newer commit of this repository.
+Each folder is published as a release of its own (`.github/workflows/packs.yml`):
+`<folder>-<commit>`, named after the last commit that changed that folder, with
+one file, `<folder>.zip`. So a game downloads only its own art. The game fixes
+one release in its `third_party/deps.txt` (and in its `hub.toml`, for
+NicoLauncher), with the file's SHA256; its `tools/pin_pack.py` writes both. Its
+build downloads the zip, as it does NicoEngine, and copies it into the game's
+folder. A new version of a pack reaches the players when the game is moved to
+its newer release.
 
 ## Rules
 

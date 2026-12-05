@@ -1,0 +1,46 @@
+# Each game's folder (nico*/) is published as a release of its own, so a game
+# downloads only its own art: a release named <folder>-<commit> (the last
+# commit that changed that folder) with one file, <folder>.zip, holding the
+# folder itself. A game fixes one of them, with its SHA256, in its
+# third_party/deps.txt and hub.toml (its tools/pin_pack.py writes both).
+#
+# On each push to main a release is made for every folder whose last change
+# has none yet; run it by hand (Actions > Packs > Run workflow) to make any
+# that are missing. A release is never replaced, so a fixed SHA256 stays right.
+name: Packs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: A release for each folder that changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for dir in nico*/; do
+            pack=${dir%/}
+            commit=$(git log -1 --format=%H -- "$pack")
+            tag="$pack-${commit:0:7}"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag: already published"
+              continue
+            fi
+            rm -f "$pack.zip"
+            git archive --format=zip -o "$pack.zip" "$commit" "$pack"
+            files=$(unzip -Z1 "$pack.zip" | grep -vc '/$')
+            gh release create "$tag" "$pack.zip" --target "$commit" --title "$tag" --latest=false \
+              --notes "$pack at ${commit:0:7}: $files files. The game downloads https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$pack.zip"
+            echo "$tag: published ($files files)"
+          done
