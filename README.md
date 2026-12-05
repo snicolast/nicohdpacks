@@ -8,6 +8,7 @@ game downloads it when it is built.
 | Folder | Game | Where it lands |
 | --- | --- | --- |
 | `nicotlw/` | Nico TLW | the game's folder (`textures/`, `res/menu/`, `res/sound/`, `res/preview/`) |
+| `nicoswt/` | Nico SWT | the game's folder (`res/menu/`, `res/pad/`) |
 
 ## How a game gets its pack
 
@@ -22,6 +23,6 @@ players when the game is moved to a newer commit of this repository.
 - **Nothing taken from a ROM.** No extracted textures, models, music, sounds
   or anything made from them. Every file here is made for the ports.
 - Files of others keep their own licenses and credits, next to them (for
-  example `nicotlw/res/sound/CREDITS.md`).
+  example `nicotlw/res/sound/CREDITS.md`, `nicoswt/res/pad/README.md`).
 - The names of the games and their characters belong to their owners. This is
   an unofficial, non-commercial fan project, not affiliated with them.
