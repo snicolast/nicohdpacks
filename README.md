@@ -7,7 +7,7 @@ game downloads it when it is built.
 
 | Folder | Game | Where it lands |
 | --- | --- | --- |
-| `nicotlw/` | [Nico TLW](https://github.com/snicolast/LostWorldNative) | the game's folder (`textures/`, `res/menu/`, `res/sound/`, `res/preview/`) |
+| `nicotlw/` | Nico TLW | the game's folder (`textures/`, `res/menu/`, `res/sound/`, `res/preview/`) |
 
 ## How a game gets its pack
 
