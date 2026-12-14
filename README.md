@@ -11,6 +11,7 @@ game downloads it when it is built.
 | `nicoswt/` | Nico SWT | the game's folder (`res/menu/`, `res/pad/`) |
 | `nicosr2/` | Nico SR2 | the game's folder (`textures/`, `res/menu/`, `res/forest/`, `res/pad/`, `res/wheel/`) |
 | `nicovc2/` | Nico VC2 | the game's folder (`textures/hud/`, `res/menu/`, `res/pad/`) |
+| `nicosb/` | Nico SB | the game's folder (`textures/hud/`, `res/menu/`, `res/pad/`, `res/wheel/`) |
 
 ## How a game gets its pack
 
